@@ -327,9 +327,13 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                               FlutterFlowTheme.of(context).secondaryBackground,
                           suffixIcon: InkWell(
                             onTap: () async {
-                              safeSetState(() =>
-                                  _model.txtClaveLoginVisibility =
-                                      !_model.txtClaveLoginVisibility);
+                              await ffTogglePasswordVisibility(
+                                _model.txtClaveLoginFocusNode,
+                                _model.txtClaveLoginTextController,
+                                () => safeSetState(() =>
+                                    _model.txtClaveLoginVisibility =
+                                        !_model.txtClaveLoginVisibility),
+                              );
                             },
                             focusNode:
                                 _model.txtClaveLoginPasswordVisibilityFocusNode

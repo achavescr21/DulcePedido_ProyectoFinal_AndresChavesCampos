@@ -41,12 +41,18 @@ class ProductosRecord extends FirestoreRecord {
   String get imagenClave => _imagenClave ?? '';
   bool hasImagenClave() => _imagenClave != null;
 
+  // "existencias" field.
+  int? _existencias;
+  int get existencias => _existencias ?? 0;
+  bool hasExistencias() => _existencias != null;
+
   void _initializeFields() {
     _nombre = snapshotData['nombre'] as String?;
     _descripcion = snapshotData['descripcion'] as String?;
     _precio = castToType<int>(snapshotData['precio']);
     _disponible = snapshotData['disponible'] as bool?;
     _imagenClave = snapshotData['imagenClave'] as String?;
+    _existencias = castToType<int>(snapshotData['existencias']);
   }
 
   static CollectionReference get collection =>
@@ -88,6 +94,7 @@ Map<String, dynamic> createProductosRecordData({
   int? precio,
   bool? disponible,
   String? imagenClave,
+  int? existencias,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -96,6 +103,7 @@ Map<String, dynamic> createProductosRecordData({
       'precio': precio,
       'disponible': disponible,
       'imagenClave': imagenClave,
+      'existencias': existencias,
     }.withoutNulls,
   );
 
@@ -111,12 +119,19 @@ class ProductosRecordDocumentEquality implements Equality<ProductosRecord> {
         e1?.descripcion == e2?.descripcion &&
         e1?.precio == e2?.precio &&
         e1?.disponible == e2?.disponible &&
-        e1?.imagenClave == e2?.imagenClave;
+        e1?.imagenClave == e2?.imagenClave &&
+        e1?.existencias == e2?.existencias;
   }
 
   @override
-  int hash(ProductosRecord? e) => const ListEquality().hash(
-      [e?.nombre, e?.descripcion, e?.precio, e?.disponible, e?.imagenClave]);
+  int hash(ProductosRecord? e) => const ListEquality().hash([
+        e?.nombre,
+        e?.descripcion,
+        e?.precio,
+        e?.disponible,
+        e?.imagenClave,
+        e?.existencias
+      ]);
 
   @override
   bool isValidKey(Object? o) => o is ProductosRecord;

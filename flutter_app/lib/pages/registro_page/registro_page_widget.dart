@@ -522,9 +522,13 @@ class _RegistroPageWidgetState extends State<RegistroPageWidget> {
                                   .secondaryBackground,
                               suffixIcon: InkWell(
                                 onTap: () async {
-                                  safeSetState(() =>
-                                      _model.txtClaveRegistroVisibility =
-                                          !_model.txtClaveRegistroVisibility);
+                                  await ffTogglePasswordVisibility(
+                                    _model.txtClaveRegistroFocusNode,
+                                    _model.txtClaveRegistroTextController,
+                                    () => safeSetState(() =>
+                                        _model.txtClaveRegistroVisibility =
+                                            !_model.txtClaveRegistroVisibility),
+                                  );
                                 },
                                 focusNode: _model
                                     .txtClaveRegistroPasswordVisibilityFocusNode
