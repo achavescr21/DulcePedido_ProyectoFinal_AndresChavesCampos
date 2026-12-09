@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -161,11 +162,13 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => AdministracionPageWidget(),
         ),
         FFRoute(
-          name: ProductosAdminPageWidget.routeName,
-          path: ProductosAdminPageWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => ProductosAdminPageWidget(),
-        ),
+            name: ProductosAdminPageWidget.routeName,
+            path: ProductosAdminPageWidget.routePath,
+            requireAuth: true,
+            builder: (context, params) => NavBarPage(
+                  initialPage: '',
+                  page: ProductosAdminPageWidget(),
+                )),
         FFRoute(
           name: EditarProductoPageWidget.routeName,
           path: EditarProductoPageWidget.routePath,
@@ -178,6 +181,44 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               collectionNamePath: ['productos'],
             ),
           ),
+        ),
+        FFRoute(
+          name: RetiroPageWidget.routeName,
+          path: RetiroPageWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => RetiroPageWidget(),
+        ),
+        FFRoute(
+          name: ConfirmacionPageWidget.routeName,
+          path: ConfirmacionPageWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => ConfirmacionPageWidget(
+            pedidoref: params.getParam(
+              'pedidoref',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['pedidos'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: DetallePedidoPageWidget.routeName,
+          path: DetallePedidoPageWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => DetallePedidoPageWidget(
+            pedidoRef: params.getParam(
+              'pedidoRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['pedidos'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: PedidosAdminPageWidget.routeName,
+          path: PedidosAdminPageWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => PedidosAdminPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -297,6 +338,7 @@ class FFParameters {
     ParamType type, {
     bool isList = false,
     List<String>? collectionNamePath,
+    StructBuilder<T>? structBuilder,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -315,6 +357,7 @@ class FFParameters {
       type,
       isList,
       collectionNamePath: collectionNamePath,
+      structBuilder: structBuilder,
     );
   }
 }

@@ -15,3 +15,10 @@ export '/pages/productos_admin_page/productos_admin_page_widget.dart'
     show ProductosAdminPageWidget;
 export '/pages/editar_producto_page/editar_producto_page_widget.dart'
     show EditarProductoPageWidget;
+export '/pages/retiro_page/retiro_page_widget.dart' show RetiroPageWidget;
+export '/pages/confirmacion_page/confirmacion_page_widget.dart'
+    show ConfirmacionPageWidget;
+export '/pages/detalle_pedido_page/detalle_pedido_page_widget.dart'
+    show DetallePedidoPageWidget;
+export '/pages/pedidos_admin_page/pedidos_admin_page_widget.dart'
+    show PedidosAdminPageWidget;
