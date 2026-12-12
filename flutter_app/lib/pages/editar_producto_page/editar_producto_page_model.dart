@@ -1,12 +1,14 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_count_controller.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'editar_producto_page_widget.dart' show EditarProductoPageWidget;
@@ -63,6 +65,10 @@ class EditarProductoPageModel
   // State field(s) for ddDisponibilidad widget.
   String? ddDisponibilidadValue;
   FormFieldController<String>? ddDisponibilidadValueController;
+  // State field(s) for cntAgregarUnidades widget.
+  int? cntAgregarUnidadesValue;
+  // Stores action output result for [Custom Action - dulceAgregarUnidades] action in Button widget.
+  String? mensajeUnidades;
 
   @override
   void initState(BuildContext context) {

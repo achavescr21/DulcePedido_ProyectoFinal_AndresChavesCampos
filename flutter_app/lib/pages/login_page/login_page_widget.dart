@@ -501,8 +501,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       ),
                     ),
                   ]
-                      .divide(SizedBox(height: 50.0))
-                      .addToStart(SizedBox(height: 50.0)),
+                      .divide(SizedBox(height: 30.0))
+                      .addToStart(SizedBox(height: 30.0)),
                 ),
               ),
             ],

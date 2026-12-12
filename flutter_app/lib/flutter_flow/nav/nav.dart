@@ -103,14 +103,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => RegistroPageWidget(),
         ),
         FFRoute(
-            name: AccesoPageWidget.routeName,
-            path: AccesoPageWidget.routePath,
-            requireAuth: true,
-            builder: (context, params) => NavBarPage(
-                  initialPage: '',
-                  page: AccesoPageWidget(),
-                )),
-        FFRoute(
           name: CatalogoPageWidget.routeName,
           path: CatalogoPageWidget.routePath,
           requireAuth: true,
