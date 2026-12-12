@@ -35,10 +35,10 @@ class DulceEstado extends StatelessWidget {
     return SizedBox(
       width: width,
       height: height,
-      child: Align(
-        alignment: Alignment.centerLeft,
+      child: Center(
         child: Text(
           nombres[estado] ?? estado,
+          textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.labelLarge,
         ),
       ),
