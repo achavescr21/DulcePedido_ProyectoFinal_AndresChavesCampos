@@ -163,25 +163,73 @@ class _CatalogoPageWidgetState extends State<CatalogoPageWidget> {
                                       .fontStyle,
                                 ),
                           ),
-                          Text(
-                            'Algo dulce para compartir.',
-                            textAlign: TextAlign.center,
-                            style: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  font: GoogleFonts.inter(
-                                    fontWeight: FontWeight.w600,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
+                          StreamBuilder<List<RecursosRecord>>(
+                            stream: queryRecursosRecord(
+                              queryBuilder: (recursosRecord) =>
+                                  recursosRecord.where(
+                                'clave',
+                                isEqualTo: 'catalogo',
+                              ),
+                              singleRecord: true,
+                            ),
+                            builder: (context, snapshot) {
+                              // Customize what your widget looks like when it's loading.
+                              if (!snapshot.hasData) {
+                                return Center(
+                                  child: SizedBox(
+                                    width: 50.0,
+                                    height: 50.0,
+                                    child: CircularProgressIndicator(
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        FlutterFlowTheme.of(context).primary,
+                                      ),
+                                    ),
                                   ),
-                                  fontSize: 16.0,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.w600,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .fontStyle,
-                                ),
+                                );
+                              }
+                              List<RecursosRecord>
+                                  colTextoCatalogoRecursosRecordList =
+                                  snapshot.data!;
+                              // Return an empty Container when the item does not exist.
+                              if (snapshot.data!.isEmpty) {
+                                return Container();
+                              }
+                              final colTextoCatalogoRecursosRecord =
+                                  colTextoCatalogoRecursosRecordList.isNotEmpty
+                                      ? colTextoCatalogoRecursosRecordList.first
+                                      : null;
+
+                              return Column(
+                                mainAxisSize: MainAxisSize.max,
+                                children: [
+                                  Text(
+                                    valueOrDefault<String>(
+                                      colTextoCatalogoRecursosRecord?.texto,
+                                      'texto',
+                                    ),
+                                    textAlign: TextAlign.center,
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w600,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                          fontSize: 16.0,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w600,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                ],
+                              );
+                            },
                           ),
                           Align(
                             alignment: AlignmentDirectional(0.0, 0.0),

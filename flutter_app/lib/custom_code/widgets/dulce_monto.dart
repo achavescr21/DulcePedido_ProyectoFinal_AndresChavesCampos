@@ -39,7 +39,7 @@ class DulceMonto extends StatelessWidget {
       width: width,
       height: height,
       child: Align(
-        alignment: Alignment.centerLeft,
+        alignment: Alignment.center,
         child: Text(
           '₡' + partes.join('.'),
           style: Theme.of(context).textTheme.bodyMedium,
