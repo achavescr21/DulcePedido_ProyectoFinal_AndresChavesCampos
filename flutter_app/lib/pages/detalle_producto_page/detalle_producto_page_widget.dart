@@ -263,6 +263,10 @@ class _DetalleProductoPageWidgetState extends State<DetalleProductoPageWidget> {
                             safeSetState(() {});
                           },
                           text: 'Agregar al carrito',
+                          icon: Icon(
+                            Icons.add_shopping_cart,
+                            size: 15.0,
+                          ),
                           options: FFButtonOptions(
                             height: 40.0,
                             padding: EdgeInsetsDirectional.fromSTEB(
