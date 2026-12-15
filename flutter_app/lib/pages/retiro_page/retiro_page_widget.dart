@@ -169,10 +169,13 @@ class _RetiroPageWidgetState extends State<RetiroPageWidget> {
                                       decoration: BoxDecoration(
                                         color: Colors.white,
                                         borderRadius: BorderRadius.only(
-                                          topLeft: Radius.circular(14.0),
-                                          topRight: Radius.circular(14.0),
-                                          bottomLeft: Radius.circular(14.0),
-                                          bottomRight: Radius.circular(14.0),
+                                          topLeft: Radius.circular(20.0),
+                                          topRight: Radius.circular(20.0),
+                                          bottomLeft: Radius.circular(20.0),
+                                          bottomRight: Radius.circular(20.0),
+                                        ),
+                                        border: Border.all(
+                                          width: 1.0,
                                         ),
                                       ),
                                       child: Padding(
@@ -198,8 +201,26 @@ class _RetiroPageWidgetState extends State<RetiroPageWidget> {
                                                             filaRetiroIndex];
                                                     return Container(
                                                       width: double.infinity,
-                                                      decoration:
-                                                          BoxDecoration(),
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius.only(
+                                                          topLeft:
+                                                              Radius.circular(
+                                                                  20.0),
+                                                          topRight:
+                                                              Radius.circular(
+                                                                  20.0),
+                                                          bottomLeft:
+                                                              Radius.circular(
+                                                                  20.0),
+                                                          bottomRight:
+                                                              Radius.circular(
+                                                                  20.0),
+                                                        ),
+                                                        border: Border.all(
+                                                          width: 1.0,
+                                                        ),
+                                                      ),
                                                       child: Column(
                                                         mainAxisSize:
                                                             MainAxisSize.max,
@@ -279,12 +300,6 @@ class _RetiroPageWidgetState extends State<RetiroPageWidget> {
                                                                   filaRetiroItem
                                                                       .cantidad)!,
                                                             ),
-                                                          ),
-                                                          Divider(
-                                                            thickness: 2.0,
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .alternate,
                                                           ),
                                                         ]
                                                             .divide(SizedBox(
@@ -832,7 +847,8 @@ class _RetiroPageWidgetState extends State<RetiroPageWidget> {
                                             .labelMedium
                                             .fontStyle,
                                       ),
-                                  hintText: 'TextField',
+                                  hintText:
+                                      'Ingresa tu observación del pedido.',
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
