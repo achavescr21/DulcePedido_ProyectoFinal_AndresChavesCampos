@@ -128,10 +128,21 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
 
                         return Container(
                           width: double.infinity,
-                          decoration: BoxDecoration(),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(20.0),
+                              topRight: Radius.circular(20.0),
+                              bottomLeft: Radius.circular(20.0),
+                              bottomRight: Radius.circular(20.0),
+                            ),
+                            border: Border.all(
+                              color: Color(0xFFE7D9CD),
+                              width: 1.0,
+                            ),
+                          ),
                           child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
-                                16.0, 0.0, 16.0, 0.0),
+                            padding: EdgeInsets.all(16.0),
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
                               children: [
@@ -155,15 +166,37 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                 AlignmentDirectional(0.0, 0.0),
                                             child: Container(
                                               width: double.infinity,
-                                              decoration: BoxDecoration(),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius: BorderRadius.only(
+                                                  topLeft:
+                                                      Radius.circular(20.0),
+                                                  topRight:
+                                                      Radius.circular(20.0),
+                                                  bottomLeft:
+                                                      Radius.circular(20.0),
+                                                  bottomRight:
+                                                      Radius.circular(20.0),
+                                                ),
+                                                border: Border.all(
+                                                  color: Color(0xFFE7D9CD),
+                                                  width: 1.0,
+                                                ),
+                                              ),
                                               child: Align(
                                                 alignment: AlignmentDirectional(
                                                     0.0, 0.0),
                                                 child: Padding(
-                                                  padding: EdgeInsets.all(10.0),
+                                                  padding: EdgeInsets.all(16.0),
                                                   child: Column(
                                                     mainAxisSize:
                                                         MainAxisSize.max,
+                                                    crossAxisAlignment:
+                                                        (FFCrossAxisAlignment
+                                                                .center)
+                                                            .flutterValue,
+                                                    textBaseline:
+                                                        TextBaseline.alphabetic,
                                                     children: [
                                                       Align(
                                                         alignment:
@@ -179,10 +212,29 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                     .max,
                                                             children: [
                                                               Container(
-                                                                width: 88.0,
-                                                                height: 88.0,
+                                                                width: 76.0,
+                                                                height: 76.0,
                                                                 decoration:
-                                                                    BoxDecoration(),
+                                                                    BoxDecoration(
+                                                                  color: Color(
+                                                                      0xFFF5E9DD),
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .only(
+                                                                    topLeft: Radius
+                                                                        .circular(
+                                                                            14.0),
+                                                                    topRight: Radius
+                                                                        .circular(
+                                                                            14.0),
+                                                                    bottomLeft:
+                                                                        Radius.circular(
+                                                                            14.0),
+                                                                    bottomRight:
+                                                                        Radius.circular(
+                                                                            14.0),
+                                                                  ),
+                                                                ),
                                                                 child:
                                                                     FotoProductoWidget(
                                                                   key: Key(
@@ -318,11 +370,12 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                     safeSetState(
                                                                         () {});
                                                                   },
-                                                                  text: '- 1',
+                                                                  text: '-',
                                                                   options:
                                                                       FFButtonOptions(
+                                                                    width: 44.0,
                                                                     height:
-                                                                        40.0,
+                                                                        44.0,
                                                                     padding: EdgeInsetsDirectional
                                                                         .fromSTEB(
                                                                             16.0,
@@ -335,9 +388,8 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                             0.0,
                                                                             0.0,
                                                                             0.0),
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .primary,
+                                                                    color: Color(
+                                                                        0xFFF5E9DD),
                                                                     textStyle: FlutterFlowTheme.of(
                                                                             context)
                                                                         .titleSmall
@@ -350,7 +402,7 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                                 FlutterFlowTheme.of(context).titleSmall.fontStyle,
                                                                           ),
                                                                           color:
-                                                                              Colors.white,
+                                                                              Color(0xFF8F4E35),
                                                                           letterSpacing:
                                                                               0.0,
                                                                           fontWeight: FlutterFlowTheme.of(context)
@@ -364,7 +416,7 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                         0.0,
                                                                     borderRadius:
                                                                         BorderRadius.circular(
-                                                                            8.0),
+                                                                            12.0),
                                                                   ),
                                                                 ),
                                                               ),
@@ -389,6 +441,8 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                               .bodyMedium
                                                                               .fontStyle,
                                                                         ),
+                                                                        fontSize:
+                                                                            16.0,
                                                                         letterSpacing:
                                                                             0.0,
                                                                         fontWeight:
@@ -424,11 +478,12 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                     safeSetState(
                                                                         () {});
                                                                   },
-                                                                  text: '+ 1',
+                                                                  text: '+',
                                                                   options:
                                                                       FFButtonOptions(
+                                                                    width: 44.0,
                                                                     height:
-                                                                        40.0,
+                                                                        44.0,
                                                                     padding: EdgeInsetsDirectional
                                                                         .fromSTEB(
                                                                             16.0,
@@ -441,9 +496,8 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                             0.0,
                                                                             0.0,
                                                                             0.0),
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .primary,
+                                                                    color: Color(
+                                                                        0xFFF5E9DD),
                                                                     textStyle: FlutterFlowTheme.of(
                                                                             context)
                                                                         .titleSmall
@@ -456,7 +510,7 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                                 FlutterFlowTheme.of(context).titleSmall.fontStyle,
                                                                           ),
                                                                           color:
-                                                                              Colors.white,
+                                                                              Color(0xFF8F4E35),
                                                                           letterSpacing:
                                                                               0.0,
                                                                           fontWeight: FlutterFlowTheme.of(context)
@@ -470,7 +524,7 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                                         0.0,
                                                                     borderRadius:
                                                                         BorderRadius.circular(
-                                                                            8.0),
+                                                                            12.0),
                                                                   ),
                                                                 ),
                                                               ),
@@ -545,8 +599,7 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
 
                                                           safeSetState(() {});
                                                         },
-                                                        text:
-                                                            'Eliminar Producto',
+                                                        text: 'Quitar Carrito',
                                                         options:
                                                             FFButtonOptions(
                                                           height: 40.0,
@@ -604,7 +657,7 @@ class _CarritoPageWidgetState extends State<CarritoPageWidget> {
                                                         ),
                                                       ),
                                                     ].divide(
-                                                        SizedBox(height: 12.0)),
+                                                        SizedBox(height: 10.0)),
                                                   ),
                                                 ),
                                               ),
